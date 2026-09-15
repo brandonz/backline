@@ -1,0 +1,32 @@
+{
+  "name": "@backline/client-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@backline/protocol": "workspace:*",
+    "socket.io-client": "^4.8.1"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.8",
+    "react": "19.2.3",
+    "react-test-renderer": "19.2.3",
+    "vitest": "^3.2.7"
+  }
+}

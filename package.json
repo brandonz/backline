@@ -1,0 +1,21 @@
+{
+  "name": "backline",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.34.4",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "predev": "pnpm --filter @backline/protocol build && pnpm --filter @backline/server-sdk build && pnpm --filter @backline/client-sdk build",
+    "dev": "pnpm --parallel --stream --filter @backline/server-app --filter @backline/client-app run dev",
+    "dev:server": "pnpm --filter @backline/protocol build && pnpm --filter @backline/server-sdk build && tsx apps/server/src/index.ts",
+    "build": "pnpm -r --if-present build",
+    "check": "pnpm build && pnpm -r --if-present check",
+    "test": "pnpm build && pnpm -r --if-present test"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
