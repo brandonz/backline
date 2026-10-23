@@ -22,15 +22,18 @@ cp apps/server/.env.example apps/server/.env
 cp apps/client/.env.example apps/client/.env
 ```
 
-The defaults use the in-memory store and port 3001. For a physical device,
-replace the client URL with the computer's reachable LAN address, for example:
+The defaults use the in-memory store and port 3001. The client falls back to
+`http://127.0.0.1:3001` (or `http://10.0.2.2:3001` on the Android emulator).
+For a physical device, set the client URL to the computer's reachable LAN
+address, for example:
 
 ```dotenv
 EXPO_PUBLIC_SERVER_URL=http://192.168.1.20:3001
 ```
 
-The phone and development computer must be able to reach each other. Production
-builds should use an HTTPS URL so Socket.IO connects over TLS.
+The phone and development computer must be able to reach each other. Preview
+and production builds require an HTTPS URL; see
+[Environments](operations.md#environments).
 
 ## Run locally
 

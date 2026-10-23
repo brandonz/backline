@@ -15,6 +15,8 @@ try {
 const env = loadEnvironment();
 const app = Fastify({ logger: { level: env.LOG_LEVEL } });
 
+// Requests without an Origin header (native apps, health checks) are not
+// subject to CORS and are allowed either way.
 await app.register(cors, {
   origin: env.CORS_ORIGIN
 });
