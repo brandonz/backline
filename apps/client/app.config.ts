@@ -1,9 +1,12 @@
 import type { ConfigContext, ExpoConfig } from "expo/config";
 
-// Branding for this game. Forks change these three values.
+// Branding for this game. Forks change these values (and the bundle id in
+// the eas.json submit profile).
 const APP_NAME = "Backline";
 const APP_SLUG = "backline";
 const BUNDLE_ID = "com.backline.app";
+// Printed by `eas init`, which cannot edit a dynamic config itself.
+const EAS_PROJECT_ID: string | undefined = undefined;
 
 type AppEnvironment = "development" | "preview" | "production";
 
@@ -55,6 +58,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   plugins: ["expo-secure-store"],
   extra: {
-    appEnv
+    ...config.extra,
+    appEnv,
+    ...(EAS_PROJECT_ID ? { eas: { projectId: EAS_PROJECT_ID } } : {})
   }
 });

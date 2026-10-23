@@ -18,7 +18,7 @@ and the client also has a preview variant for internal test builds.
 The distinct bundle ids let development, preview, and production builds be
 installed side by side. Branding lives in the constants at the top of
 `apps/client/app.config.ts`; forks change `APP_NAME`, `APP_SLUG`, and
-`BUNDLE_ID` there. `app.config.ts` refuses to load when `APP_ENV` is not
+`BUNDLE_ID` there (and the bundle id in the `eas.json` submit profile). `app.config.ts` refuses to load when `APP_ENV` is not
 `development` and `EXPO_PUBLIC_SERVER_URL` is not an HTTPS URL, so a store build
 cannot ship pointing at localhost.
 
@@ -42,16 +42,24 @@ the matching EAS environment:
   number.
 
 Set `EXPO_PUBLIC_SERVER_URL` for the `preview` and `production` EAS
-environments (`eas env:create`), then build from `apps/client`:
+environments with `eas env:create`. Use plain-text or sensitive visibility, not
+secret: the CLI reads the config locally before queuing a build and cannot see
+secret values, and `EXPO_PUBLIC_` values end up in the app bundle anyway. Then
+build from `apps/client`:
 
 ```bash
 eas build --profile preview --platform all
 eas build --profile production --platform all
 ```
 
+`eas submit` does not apply a build profile's `env`, so the `production`
+submit profile in `eas.json` names the store bundle id and package explicitly.
+Forks that change `BUNDLE_ID` must update it there too.
+
 The `development` profile needs `expo-dev-client` installed before it can
-produce a development build. Run `eas init` once to link the project; it adds
-the EAS project id to the config.
+produce a development build. Run `eas init` once to create the EAS project. It
+cannot edit a dynamic config, so it prints the project id instead; paste that
+into `EAS_PROJECT_ID` in `apps/client/app.config.ts`.
 
 ## Server configuration
 

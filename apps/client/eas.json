@@ -34,6 +34,13 @@
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "ios": {
+        "bundleIdentifier": "com.backline.app"
+      },
+      "android": {
+        "applicationId": "com.backline.app"
+      }
+    }
   }
 }
