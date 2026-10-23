@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: Relaunch resumes the stored party
+tags:
+  - smoke
+---
+- runFlow: subflows/launch-fresh.yaml
+- runFlow:
+    file: subflows/create-named-party.yaml
+    env:
+      NAME: Resumer
+- copyTextFrom:
+    id: lobby-party-code
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: lobby-party-code
+      text: ${maestro.copiedText}
+    timeout: 30000
+- assertVisible:
+    id: participant-joined
+    text: Resumer
+- assertNotVisible:
+    id: name-input
+- assertVisible:
+    id: start-game-button

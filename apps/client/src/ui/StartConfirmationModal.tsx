@@ -15,8 +15,8 @@ export function StartConfirmationModal({ visible, onConfirm, onCancel }: StartCo
         <Pressable accessibilityRole="button" accessibilityLabel="Cancel" style={StyleSheet.absoluteFill} onPress={onCancel} />
         <View accessibilityViewIsModal style={styles.dialog}>
           <Text style={styles.title}>Start without pending users?</Text>
-          <Button style={styles.action} onPress={onConfirm}>Start game</Button>
-          <Button variant="secondary" onPress={onCancel}>Cancel</Button>
+          <Button style={styles.action} testID="confirm-start-button" onPress={onConfirm}>Start game</Button>
+          <Button variant="secondary" testID="cancel-start-button" onPress={onCancel}>Cancel</Button>
         </View>
       </View>
     </Modal>

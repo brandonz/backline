@@ -1,0 +1,39 @@
+# Needs a party hosted by scripts/host-party.mjs: run.mjs passes its PARTY_CODE
+# and HOST_NAME. The helper starts the game once GUEST_NAME has joined.
+appId: ${APP_ID}
+name: Join a party by code and follow the host into the game
+tags:
+  - smoke
+env:
+  GUEST_NAME: Guest
+---
+- runFlow: subflows/launch-fresh.yaml
+- tapOn:
+    id: party-code-input
+- inputText: ${PARTY_CODE}
+- hideKeyboard
+- tapOn:
+    id: join-party-button
+- extendedWaitUntil:
+    visible:
+      id: lobby-party-code
+      text: ${PARTY_CODE}
+    timeout: 15000
+- assertVisible:
+    id: participant-joined
+    text: ${HOST_NAME}
+- assertNotVisible:
+    id: start-game-button
+- tapOn:
+    id: name-input
+- inputText: ${GUEST_NAME}
+- hideKeyboard
+- tapOn:
+    id: submit-name-button
+- extendedWaitUntil:
+    visible:
+      id: game-screen
+    timeout: 15000
+- assertVisible:
+    id: participant-joined
+    text: ${GUEST_NAME}

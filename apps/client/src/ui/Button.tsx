@@ -7,14 +7,16 @@ interface ButtonProps extends PropsWithChildren {
   disabled?: boolean;
   variant?: "primary" | "secondary";
   style?: StyleProp<ViewStyle>;
+  testID?: string;
 }
 
-export function Button({ children, onPress, disabled = false, variant = "primary", style }: ButtonProps): React.JSX.Element {
+export function Button({ children, onPress, disabled = false, variant = "primary", style, testID }: ButtonProps): React.JSX.Element {
   return (
     <Pressable
       accessibilityRole="button"
       disabled={disabled}
       onPress={onPress}
+      testID={testID}
       style={({ pressed }) => [
         styles.base,
         variant === "primary" ? styles.primary : styles.secondary,
