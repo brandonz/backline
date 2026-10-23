@@ -8,7 +8,6 @@ import {
   PartyStartGameInputSchema,
   type Ack,
   type Participant,
-  type Party,
   type PartyError,
   type PartyJoinInput,
   type PartyResumeInput,

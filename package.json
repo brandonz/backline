@@ -12,10 +12,16 @@
     "dev:server": "pnpm --filter @backline/protocol build && pnpm --filter @backline/server-sdk build && tsx apps/server/src/index.ts",
     "build": "pnpm -r --if-present build",
     "check": "pnpm build && pnpm -r --if-present check",
+    "lint": "eslint . --max-warnings 0",
     "test": "pnpm build && pnpm -r --if-present test"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.13.0",
     "tsx": "^4.20.6",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.0"
   }
 }

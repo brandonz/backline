@@ -64,6 +64,7 @@ docs/           Platform documentation
 pnpm dev          # run server and Expo development processes
 pnpm dev:server   # run only the backend
 pnpm build        # build every package and export the web client
+pnpm lint         # lint the workspace with ESLint
 pnpm check        # build and type-check the workspace
 pnpm test         # build and run unit/integration tests
 ```
