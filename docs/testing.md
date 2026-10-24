@@ -10,8 +10,9 @@ pnpm check
 pnpm test
 ```
 
-`pnpm lint` runs ESLint with zero warnings allowed. `pnpm check` builds the workspace and type-checks each package. `pnpm test`
-builds first, then runs the server and client SDK Vitest suites.
+`pnpm lint` runs ESLint with zero warnings allowed. `pnpm check` builds the
+workspace and type-checks each package. `pnpm test` builds first, then runs the
+server and client SDK Vitest suites.
 
 ## Server coverage
 

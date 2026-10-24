@@ -19,7 +19,7 @@ pnpm --filter @backline/client-app web   # web client only
 ```
 
 Run a single suite with `pnpm --filter @backline/server-sdk test` or
-`pnpm --filter @backline/client-sdk test`. Add `-- -t "<name>"` to filter.
+`pnpm --filter @backline/client-sdk test`. Add `-t "<name>"` to filter.
 
 Before calling work done, `pnpm lint`, `pnpm check`, and `pnpm test` must all
 pass. CI (`.github/workflows/ci.yml`) runs the same three commands.
@@ -41,8 +41,9 @@ docs/                Platform docs. Read the relevant one before changing behavi
 
 Apps import the packages from their built `dist/`, so a package change is not
 visible to an app or to the type-checker until that package is rebuilt.
-`pnpm check` and `pnpm test` rebuild for you; when running an app directly,
-rebuild with `pnpm --filter <package> build` first.
+`pnpm check` and `pnpm test` rebuild for you; when running an app or a single
+package's tests directly, rebuild its dependencies with
+`pnpm --filter <package> build` first.
 
 ## Framework boundary
 

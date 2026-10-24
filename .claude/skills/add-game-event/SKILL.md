@@ -15,16 +15,24 @@ handler under `handlers` with the same key. Use feature-scoped names such as
 `round:start` or `answer:submit`.
 
 ```ts
-eventSchemas: {
-  "answer:submit": z.object({ answer: z.string().trim().min(1).max(100) })
-},
-handlers: {
-  "answer:submit": async ({ party, participant, updateGameState, broadcastGameEvent }, payload) => {
-    const state = party.gameState as MyState;
-    // Check role or turn authorization here; the framework only checks membership.
-    updateGameState({ ...state /* new fields */ });
-  }
+interface MyState {
+  answers: Record<string, string>;
 }
+
+export const game = defineGame({
+  createInitialState: (): MyState => ({ answers: {} }),
+  eventSchemas: {
+    "answer:submit": z.object({ answer: z.string().trim().min(1).max(100) })
+  },
+  handlers: {
+    "answer:submit": ({ party, participant, updateGameState, broadcastGameEvent }, payload) => {
+      const state = party.gameState as MyState;
+      // Check role or turn authorization here; the framework only checks membership.
+      updateGameState({ ...state, answers: { ...state.answers, [participant.id]: payload.answer } });
+      broadcastGameEvent("answer:received", { participantId: participant.id });
+    }
+  }
+});
 ```
 
 Rules:
@@ -40,8 +48,8 @@ Rules:
 
 In `apps/client/src/game/GameScreen.tsx`, use `useParty<MyEvents>()` from
 `@backline/client-sdk`. Send with `sendGameEvent(type, payload)`, render from
-`party.gameState`, and surface rejected commands from the promise error or
-`lastError`.
+`party.gameState`, and handle rejected commands: `sendGameEvent` never throws;
+it resolves to `false` and sets `lastError`.
 
 Share the state and event types between server and client. Once they grow,
 move them into a workspace package (for example `packages/game-contracts`).

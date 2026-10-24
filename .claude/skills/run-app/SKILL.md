@@ -8,7 +8,7 @@ description: Start the Backline server and web client, check health, and drive a
 ## Server
 
 ```bash
-cp -n apps/server/.env.example apps/server/.env
+[ -f apps/server/.env ] || cp apps/server/.env.example apps/server/.env
 pnpm dev:server
 ```
 
@@ -27,13 +27,14 @@ with `PARTY_IDLE_TTL_MS=5000 CLEANUP_INTERVAL_MS=1000 pnpm dev:server`.
 ```bash
 pnpm --filter @backline/protocol build
 pnpm --filter @backline/client-sdk build
-cp -n apps/client/.env.example apps/client/.env
+[ -f apps/client/.env ] || cp apps/client/.env.example apps/client/.env
 pnpm --filter @backline/client-app web
 ```
 
 Expo serves the web app on http://localhost:8081. Drive it with Playwright
-(Chromium is preinstalled in cloud sessions) using two separate browser
-contexts so each has its own stored session:
+using two separate browser contexts so each has its own stored session.
+Playwright is not a repo dependency: cloud sessions have it preinstalled
+globally, so run the driver script from outside the repo or install it locally.
 
 1. Context A: tap **Start Party** and read the four-character code.
 2. Context B: enter the code and tap **Join Party**. A should show B as pending.

@@ -10,7 +10,10 @@ fi
 cd "${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel)}"
 
 corepack enable >/dev/null 2>&1 || true
-pnpm install --frozen-lockfile
-pnpm --filter @backline/protocol build
-pnpm --filter @backline/server-sdk build
-pnpm --filter @backline/client-sdk build
+# Hook stdout is added to Claude's context, so send build logs to stderr.
+{
+  pnpm install --frozen-lockfile
+  pnpm --filter @backline/protocol build
+  pnpm --filter @backline/server-sdk build
+  pnpm --filter @backline/client-sdk build
+} >&2
