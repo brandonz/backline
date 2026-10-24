@@ -37,7 +37,7 @@ if (!manifest.includes("usesCleartextTraffic")) {
 
 apk="$client/android/app/build/outputs/apk/release/app-release.apk"
 if adb get-state >/dev/null 2>&1; then
-  adb install -r "$apk"
+  bash "$root/e2e/scripts/install-android.sh" "$apk"
 else
-  echo "No emulator running; install later with: adb install -r $apk"
+  echo "No emulator running; install later with: bash e2e/scripts/install-android.sh"
 fi

@@ -75,7 +75,7 @@ jobs:
           # On failure, print what is on screen, the crash buffer and RN errors so the
           # cause is visible in the job log, not only in the uploaded screenshots.
           script: |
-            adb install -r apps/client/android/app/build/outputs/apk/release/app-release.apk
+            bash e2e/scripts/install-android.sh
             adb logcat -c
             pnpm e2e:android || { maestro --platform android hierarchy 2>/dev/null | grep -E '"(text|resource-id|accessibilityText)"' | head -60; adb logcat -d -b crash; adb logcat -d -v brief ReactNativeJS:V ReactNative:V AndroidRuntime:E '*:S' | tail -200; exit 1; }
       - uses: actions/upload-artifact@v4
