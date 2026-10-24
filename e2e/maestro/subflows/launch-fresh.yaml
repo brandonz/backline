@@ -5,6 +5,13 @@ appId: ${APP_ID}
 - launchApp:
     clearState: true
     clearKeychain: true
+# Slow CI emulators sometimes raise a system "isn't responding" dialog over
+# the app; waiting it out is harmless everywhere else.
+- runFlow:
+    when:
+      visible: ".*isn't responding"
+    commands:
+      - tapOn: Wait
 - extendedWaitUntil:
     visible:
       id: create-party-button
