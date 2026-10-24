@@ -1,11 +1,25 @@
 services:
   redis:
     image: redis:7.4-alpine
-    profiles: ["redis"]
+    profiles: ["redis", "server"]
     ports:
       - "6379:6379"
     volumes:
       - backline-redis:/data
+
+  # Runs the production server image locally:
+  #   docker compose --profile server up --build
+  server:
+    build: .
+    profiles: ["server"]
+    depends_on:
+      - redis
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      CORS_ORIGIN: http://localhost:8081
+      REDIS_URL: redis://redis:6379
 
 volumes:
   backline-redis:
