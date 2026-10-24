@@ -10,7 +10,8 @@ pnpm test
 ```
 
 `pnpm check` builds the workspace and type-checks each package. `pnpm test`
-builds first, then runs the server and client SDK Vitest suites.
+builds first, then runs the server-app environment tests and the server and
+client SDK Vitest suites.
 
 ## Server coverage
 
