@@ -49,13 +49,17 @@ server at `10.0.2.2`. The build script enables cleartext HTTP in the generated
 manifest because the local server is plain HTTP; that change never touches
 committed config.
 
+E2E builds use `APP_ENV=development` (see [Operations](../docs/operations.md)),
+so they install as "Backline (Dev)" with the `.dev` id suffix and may use the
+plain-HTTP local server. Preview and production configs require HTTPS.
+
 ## Options
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `E2E_SERVER_PORT` | `3001` | Server port, baked into the build and used by `run.mjs` |
 | `EXPO_PUBLIC_SERVER_URL` | emulator/simulator loopback | Override the server URL baked into the build |
-| `APP_ID` | `com.backline.app` | Bundle id / package the flows launch |
+| `APP_ID` | `com.backline.app.dev` | Bundle id / package the flows launch |
 | `MAESTRO_BIN` | `maestro` | Path to the Maestro CLI |
 
 Extra arguments after the platform go to `maestro test`, for example

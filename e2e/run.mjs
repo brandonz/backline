@@ -20,7 +20,7 @@ if (platform !== "android" && platform !== "ios") {
 
 const port = process.env.E2E_SERVER_PORT ?? "3001";
 const serverUrl = `http://127.0.0.1:${port}`;
-const appId = process.env.APP_ID ?? "com.backline.app";
+const appId = process.env.APP_ID ?? "com.backline.app.dev";
 const maestro = process.env.MAESTRO_BIN ?? "maestro";
 const artifacts = join(here, "artifacts", platform);
 const children = new Set();

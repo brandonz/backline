@@ -6,7 +6,7 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 apk="${1:-$root/apps/client/android/app/build/outputs/apk/release/app-release.apk}"
-app_id="${APP_ID:-com.backline.app}"
+app_id="${APP_ID:-com.backline.app.dev}"
 
 adb wait-for-device
 until adb shell pm list packages >/dev/null 2>&1; do sleep 2; done

@@ -8,6 +8,9 @@ root="$(cd "$(dirname "$0")/../.." && pwd)"
 client="$root/apps/client"
 port="${E2E_SERVER_PORT:-3001}"
 
+# Development is the only app config allowed to use the plain-HTTP E2E server.
+export APP_ENV=development
+
 # The emulator reaches the host's loopback interface at 10.0.2.2.
 export EXPO_PUBLIC_SERVER_URL="${EXPO_PUBLIC_SERVER_URL:-http://10.0.2.2:$port}"
 

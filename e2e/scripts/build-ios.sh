@@ -8,6 +8,9 @@ root="$(cd "$(dirname "$0")/../.." && pwd)"
 client="$root/apps/client"
 port="${E2E_SERVER_PORT:-3001}"
 
+# Development is the only app config allowed to use the plain-HTTP E2E server.
+export APP_ENV=development
+
 # The simulator shares the Mac's network, and ATS allows local networking.
 export EXPO_PUBLIC_SERVER_URL="${EXPO_PUBLIC_SERVER_URL:-http://127.0.0.1:$port}"
 
