@@ -109,6 +109,11 @@ jobs:
         run: pnpm e2e:build:ios
       - name: Run flows on simulator
         run: pnpm e2e:ios
+      - name: Print screen and app logs
+        if: failure()
+        run: |
+          maestro --platform ios hierarchy 2>/dev/null | grep -E '"(text|resource-id|accessibilityText)"' | head -60 || true
+          xcrun simctl spawn booted log show --last 5m --style compact --predicate 'process == "Backline"' | tail -200 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -13,7 +13,10 @@ appId: ${APP_ID}
 - tapOn:
     id: name-input
 - inputText: ${NAME}
-- hideKeyboard
+# Tapping the title dismisses the keyboard (keyboardShouldPersistTaps="handled").
+# Maestro's hideKeyboard swipes on iOS, which this ScrollView ignores.
+- tapOn:
+    id: lobby-screen
 - tapOn:
     id: submit-name-button
 - extendedWaitUntil:

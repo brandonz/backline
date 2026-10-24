@@ -10,6 +10,9 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
 const [platform, ...maestroArgs] = process.argv.slice(2);
+// `pnpm e2e:ios -- --udid X` passes the "--" through; Maestro would read it as
+// end-of-options and take the next argument as a flow path.
+if (maestroArgs[0] === "--") maestroArgs.shift();
 if (platform !== "android" && platform !== "ios") {
   console.error("usage: node run.mjs <android|ios> [extra maestro test args]");
   process.exit(2);
@@ -78,7 +81,13 @@ function hostParty(startWhenJoined) {
     "--start-when-joined", startWhenJoined]);
   return new Promise((resolve, reject) => {
     helper.once("exit", (code) => reject(new Error(`host-party exited early (exit ${code})`)));
-    createInterface({ input: helper.stdout }).once("line", (line) => resolve(JSON.parse(line)));
+    createInterface({ input: helper.stdout }).once("line", (line) => {
+      try {
+        resolve(JSON.parse(line));
+      } catch {
+        reject(new Error(`host-party printed unexpected output: ${line}`));
+      }
+    });
   });
 }
 
@@ -96,7 +105,10 @@ const server = start("pnpm", ["--dir", root, "dev:server"], {
 server.stdout.pipe(process.stdout);
 
 try {
-  await waitForHealth(120_000);
+  await Promise.race([
+    waitForHealth(120_000),
+    new Promise((_, reject) => server.once("exit", (code) => reject(new Error(`Server exited during startup (exit ${code})`))))
+  ]);
   await runFlow("create-party");
   await runFlow("resume-party");
   const guestName = "Guest";

@@ -11,7 +11,9 @@ env:
 - tapOn:
     id: party-code-input
 - inputText: ${PARTY_CODE}
-- hideKeyboard
+# See subflows/create-named-party.yaml for why this taps the title.
+- tapOn:
+    id: start-screen
 - tapOn:
     id: join-party-button
 - extendedWaitUntil:
@@ -27,7 +29,8 @@ env:
 - tapOn:
     id: name-input
 - inputText: ${GUEST_NAME}
-- hideKeyboard
+- tapOn:
+    id: lobby-screen
 - tapOn:
     id: submit-name-button
 - extendedWaitUntil:

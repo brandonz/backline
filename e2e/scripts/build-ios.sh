@@ -11,12 +11,20 @@ port="${E2E_SERVER_PORT:-3001}"
 # The simulator shares the Mac's network, and ATS allows local networking.
 export EXPO_PUBLIC_SERVER_URL="${EXPO_PUBLIC_SERVER_URL:-http://127.0.0.1:$port}"
 
-if ! xcrun simctl list devices booted | grep -q Booted; then
-  device="${E2E_IOS_DEVICE:-$(xcrun simctl list devices available | grep -m1 -oE 'iPhone[^(]*\(([0-9A-F-]{36})\)' | grep -oE '[0-9A-F-]{36}')}"
+if [[ -n "${E2E_IOS_DEVICE:-}" ]]; then
+  device="$E2E_IOS_DEVICE"
+  xcrun simctl boot "$device" 2>/dev/null || true
+elif xcrun simctl list devices booted | grep -q Booted; then
+  device=booted
+else
+  device="$(xcrun simctl list devices available | grep -m1 -oE 'iPhone[^(]*\(([0-9A-F-]{36})\)' | grep -oE '[0-9A-F-]{36}')" || {
+    echo "No available iPhone simulator; create one in Xcode or set E2E_IOS_DEVICE" >&2
+    exit 1
+  }
   echo "Booting simulator $device"
   xcrun simctl boot "$device"
 fi
-xcrun simctl bootstatus booted -b >/dev/null
+xcrun simctl bootstatus "$device" -b >/dev/null
 
 pnpm --dir "$root" --filter "@backline/client-sdk..." build
 
@@ -32,7 +40,6 @@ xcodebuild \
   -sdk iphonesimulator \
   -destination "generic/platform=iOS Simulator" \
   -derivedDataPath ios/build \
-  CODE_SIGNING_ALLOWED=NO \
   build
 
-xcrun simctl install booted "ios/build/Build/Products/Release-iphonesimulator/$scheme.app"
+xcrun simctl install "$device" "ios/build/Build/Products/Release-iphonesimulator/$scheme.app"

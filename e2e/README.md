@@ -30,7 +30,8 @@ pnpm e2e:build:ios   # boots an iPhone simulator if none is booted, builds, inst
 pnpm e2e:ios
 ```
 
-Set `E2E_IOS_DEVICE=<simulator UDID>` to pick a specific simulator. The first
+To use a specific simulator, build with `E2E_IOS_DEVICE=<UDID> pnpm e2e:build:ios`
+and run with `pnpm e2e:ios --udid <UDID>`. The first
 build runs `pod install` and takes several minutes; later builds are faster.
 
 ## Android emulator
@@ -58,7 +59,7 @@ committed config.
 | `MAESTRO_BIN` | `maestro` | Path to the Maestro CLI |
 
 Extra arguments after the platform go to `maestro test`, for example
-`pnpm e2e:ios -- --udid <UDID>`.
+`pnpm e2e:ios --udid <UDID>`.
 
 Rebuild after changing client code: the flows run the embedded JS bundle, not
 Metro.
