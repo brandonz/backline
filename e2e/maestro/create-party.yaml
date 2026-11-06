@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: Create a party and start the game
+tags:
+  - smoke
+---
+- runFlow: subflows/launch-fresh.yaml
+- runFlow:
+    file: subflows/create-named-party.yaml
+    env:
+      NAME: Host
+- tapOn:
+    id: start-game-button
+- extendedWaitUntil:
+    visible:
+      id: game-screen
+    timeout: 10000
+- assertVisible:
+    id: participant-joined
+    text: Host

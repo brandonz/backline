@@ -13,7 +13,11 @@
     "build": "pnpm -r --if-present build",
     "check": "pnpm build && pnpm -r --if-present check",
     "lint": "eslint . --max-warnings 0",
-    "test": "pnpm build && pnpm -r --if-present test"
+    "test": "pnpm build && pnpm -r --if-present test",
+    "e2e:build:android": "pnpm --filter @backline/e2e build:android",
+    "e2e:build:ios": "pnpm --filter @backline/e2e build:ios",
+    "e2e:android": "pnpm --filter @backline/e2e test:android",
+    "e2e:ios": "pnpm --filter @backline/e2e test:ios"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

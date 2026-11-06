@@ -1,0 +1,28 @@
+# Create a party from the start screen and claim NAME as the host.
+appId: ${APP_ID}
+---
+- tapOn:
+    id: create-party-button
+- extendedWaitUntil:
+    visible:
+      id: lobby-party-code
+      text: "[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}"
+    timeout: 15000
+- assertVisible:
+    id: participant-pending
+- tapOn:
+    id: name-input
+- inputText: ${NAME}
+# Tapping the title dismisses the keyboard (keyboardShouldPersistTaps="handled").
+# Maestro's hideKeyboard swipes on iOS, which this ScrollView ignores.
+- tapOn:
+    id: lobby-screen
+- tapOn:
+    id: submit-name-button
+- extendedWaitUntil:
+    visible:
+      id: participant-joined
+      text: ${NAME}
+    timeout: 10000
+- assertNotVisible:
+    id: name-input

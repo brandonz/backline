@@ -42,10 +42,10 @@ export default function StartScreen(): React.JSX.Element {
   return (
     <AppScreen contentStyle={styles.screen}>
       <View style={styles.main}>
-        <Text accessibilityRole="header" style={styles.title}>Backline</Text>
-        {isRestoring ? <ActivityIndicator accessibilityLabel="Restoring party" color={color.accent} size="small" style={styles.spinner} /> : null}
+        <Text accessibilityRole="header" style={styles.title} testID="start-screen">Backline</Text>
+        {isRestoring ? <ActivityIndicator accessibilityLabel="Restoring party" color={color.accent} size="small" style={styles.spinner} testID="restoring-indicator" /> : null}
         <View style={styles.actions}>
-          <Button disabled={submitting || isRestoring} onPress={startParty}>Start Party</Button>
+          <Button disabled={submitting || isRestoring} testID="create-party-button" onPress={startParty}>Start Party</Button>
           <TextField
             accessibilityLabel="Party code"
             autoCapitalize="characters"
@@ -53,9 +53,10 @@ export default function StartScreen(): React.JSX.Element {
             maxLength={4}
             onChangeText={(value) => setCode(value.toUpperCase())}
             placeholder="Party code"
+            testID="party-code-input"
             value={code}
           />
-          <Button disabled={submitting || isRestoring || code.length !== 4} variant="secondary" onPress={join}>Join Party</Button>
+          <Button disabled={submitting || isRestoring || code.length !== 4} variant="secondary" testID="join-party-button" onPress={join}>Join Party</Button>
         </View>
         <InlineError message={lastError?.message ?? null} />
       </View>

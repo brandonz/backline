@@ -16,7 +16,7 @@ export function ParticipantRow({ participant }: ParticipantRowProps): React.JSX.
   return (
     <View style={styles.row}>
       <View style={[styles.dot, { backgroundColor: dotColor }]} />
-      <Text numberOfLines={1} style={[styles.name, pending && styles.pendingName]}>
+      <Text numberOfLines={1} style={[styles.name, pending && styles.pendingName]} testID={pending ? "participant-pending" : "participant-joined"}>
         {pending ? "Choosing name…" : participant.name}
       </Text>
       {pending ? <Text accessibilityLabel="Choosing name" style={styles.pendingIndicator}>•••</Text> : null}

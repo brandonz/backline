@@ -100,6 +100,15 @@ importers:
       '@types/node':
         specifier: ^24.5.2
         version: 24.13.4
+      vitest:
+        specifier: ^3.2.7
+        version: 3.2.7(@types/node@24.13.4)(lightningcss@1.33.0)(terser@5.51.2)(tsx@4.23.13)(yaml@2.9.1)
+
+  e2e:
+    dependencies:
+      socket.io-client:
+        specifier: ^4.8.1
+        version: 4.8.3
 
   packages/client-sdk:
     dependencies:

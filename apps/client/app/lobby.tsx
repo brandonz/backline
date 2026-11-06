@@ -59,9 +59,9 @@ export default function LobbyScreen(): React.JSX.Element {
   return (
     <AppScreen contentStyle={styles.screen}>
       <View style={styles.top}>
-        <Text accessibilityRole="header" style={styles.title}>Lobby</Text>
+        <Text accessibilityRole="header" style={styles.title} testID="lobby-screen">Lobby</Text>
         <View style={styles.codePanel}>
-          <Text selectable style={styles.code}>{party.code}</Text>
+          <Text selectable style={styles.code} testID="lobby-party-code">{party.code}</Text>
         </View>
 
         {self.status === "pending" ? (
@@ -76,9 +76,10 @@ export default function LobbyScreen(): React.JSX.Element {
               placeholder="Name"
               returnKeyType="done"
               style={styles.nameInput}
+              testID="name-input"
               value={name}
             />
-            <Button disabled={isSubmittingName || name.trim().length === 0} style={styles.joinButton} onPress={submitName}>Join lobby</Button>
+            <Button disabled={isSubmittingName || name.trim().length === 0} style={styles.joinButton} testID="submit-name-button" onPress={submitName}>Join lobby</Button>
           </View>
         ) : null}
 
@@ -89,7 +90,7 @@ export default function LobbyScreen(): React.JSX.Element {
       </View>
 
       {isHost ? (
-        <Button disabled={self.status !== "joined"} style={styles.startButton} onPress={pressStart}>Start game</Button>
+        <Button disabled={self.status !== "joined"} style={styles.startButton} testID="start-game-button" onPress={pressStart}>Start game</Button>
       ) : null}
       <StartConfirmationModal
         visible={showStartConfirmation}

@@ -31,7 +31,9 @@ the Expo development server. Use `pnpm dev:server` to run only the backend or
 
 For a physical phone, set `EXPO_PUBLIC_SERVER_URL` to the computer's LAN URL.
 Android emulators default to `http://10.0.2.2:3001`; other targets default to
-`http://127.0.0.1:3001` when the variable is absent.
+`http://127.0.0.1:3001` when the variable is absent. Preview and production
+builds, EAS profiles, and the server Docker image are described in
+[Operations](docs/operations.md#environments).
 
 ## Documentation
 
