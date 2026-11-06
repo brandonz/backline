@@ -55,20 +55,25 @@ pnpm --filter @backline/client-sdk test
 
 ## End-to-end validation
 
-The current repository does not include an automated browser, iOS simulator, or
-Android emulator E2E harness. Validate release candidates manually on all three
-targets using the lifecycle in [Getting started](getting-started.md), including
-two simultaneous clients and a reload/relaunch after naming.
+Native E2E uses [Maestro](https://docs.maestro.dev) flows in `e2e/maestro`,
+driven by `e2e/run.mjs` against a real server with a short idle timeout. They
+cover create, pending state, naming, host start, join by code with a second
+participant, and resume after relaunch. See [`e2e/README.md`](../e2e/README.md)
+for setup.
 
-When adding automated E2E coverage, start the real backend with a short isolated
-idle timeout, then cover:
+```bash
+pnpm e2e:build:ios && pnpm e2e:ios          # macOS with Xcode
+pnpm e2e:build:android && pnpm e2e:android  # with an emulator running
+```
 
-- web with Playwright and two independent browser contexts;
-- iOS and Android with an Expo-compatible native runner;
-- create, join, pending state, names, host start, exclusion, reconnect, and a
-  representative game event;
-- cleanup through a deterministic backend integration test rather than a
-  one-hour UI wait.
+CI runs Android on pull requests and iOS on `main` and on demand
+(`.github/workflows/e2e.yml`).
+
+Not yet automated: web (Playwright with two browser contexts), the
+start-with-pending-participants confirmation, and a representative game event.
+Cleanup belongs in a deterministic backend integration test rather than a
+one-hour UI wait. Validate those manually on release candidates using the
+lifecycle in [Getting started](getting-started.md).
 
 Native E2E depends on Xcode for iOS and the Android SDK/emulator for Android.
 Unavailable platforms should be reported as environment limitations rather than

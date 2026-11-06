@@ -1,0 +1,15 @@
+{
+  "name": "@backline/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:android": "node run.mjs android",
+    "test:ios": "node run.mjs ios",
+    "build:android": "bash scripts/build-android.sh",
+    "build:ios": "bash scripts/build-ios.sh"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

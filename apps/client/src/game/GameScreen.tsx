@@ -26,7 +26,7 @@ export default function GameScreen(): React.JSX.Element {
 
   return (
     <AppScreen contentStyle={styles.screen}>
-      <Text accessibilityRole="header" style={styles.title}>Party</Text>
+      <Text accessibilityRole="header" style={styles.title} testID="game-screen">Party</Text>
       <View style={styles.participants}>
         {party.participants.map((participant) => <ParticipantRow key={participant.id} participant={participant} />)}
       </View>
