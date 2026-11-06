@@ -74,7 +74,7 @@ The screen should account for:
 - `party:state` replacing the snapshot after a command;
 - disconnected participants remaining in the participant list;
 - resumed clients receiving current state but not past transient events;
-- rejected commands surfacing through promise errors and `lastError`.
+- rejected commands resolving `sendGameEvent` to `false` and setting `lastError`.
 
 ## 4. Test the rules
 
