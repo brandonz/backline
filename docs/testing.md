@@ -63,7 +63,7 @@ participant, and resume after relaunch. See [`e2e/README.md`](../e2e/README.md)
 for setup.
 
 ```bash
-pnpm e2e:build:ios && pnpm e2e:ios          # macOS with Xcode
+pnpm e2e:build:ios && pnpm e2e:ios          # macOS with Xcode 26+
 pnpm e2e:build:android && pnpm e2e:android  # with an emulator running
 ```
 
@@ -76,7 +76,7 @@ Cleanup belongs in a deterministic backend integration test rather than a
 one-hour UI wait. Validate those manually on release candidates using the
 lifecycle in [Getting started](getting-started.md).
 
-Native E2E depends on Xcode for iOS and the Android SDK/emulator for Android.
+Native E2E depends on Xcode 26 or later for iOS and the Android SDK/emulator for Android.
 Unavailable platforms should be reported as environment limitations rather than
 passing tests.
 

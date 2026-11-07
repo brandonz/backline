@@ -20,7 +20,7 @@ soon as the guest has joined. Reports, screenshots and logs land in
 - Node 22 and `pnpm install` at the repo root
 - [Maestro](https://docs.maestro.dev/getting-started/installing-maestro):
   `curl -fsSL https://get.maestro.mobile.dev | bash` (needs Java 17+)
-- iOS: macOS with Xcode 26 or later (the React Native version here needs Swift 6.2) and an iOS simulator runtime
+- iOS: macOS with Xcode 26 or later (an Expo SwiftPM dependency needs Swift 6.2) and an iOS simulator runtime
 - Android: Android Studio (SDK, an emulator image and JDK 17)
 
 ## iOS simulator (Mac)
