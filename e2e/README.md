@@ -20,7 +20,7 @@ soon as the guest has joined. Reports, screenshots and logs land in
 - Node 22 and `pnpm install` at the repo root
 - [Maestro](https://docs.maestro.dev/getting-started/installing-maestro):
   `curl -fsSL https://get.maestro.mobile.dev | bash` (needs Java 17+)
-- iOS: macOS with Xcode and an iOS simulator runtime
+- iOS: macOS with Xcode 26 or later (an Expo SwiftPM dependency needs Swift 6.2) and an iOS simulator runtime
 - Android: Android Studio (SDK, an emulator image and JDK 17)
 
 ## iOS simulator (Mac)
@@ -71,7 +71,7 @@ Metro.
 ## CI
 
 `.github/workflows/e2e.yml` runs Android on an `ubuntu-latest` KVM emulator for
-pull requests that touch the app, and iOS on `macos-15` for pushes to `main` and
+pull requests that touch the app, and iOS on `macos-26` for pushes to `main` and
 manual runs (Actions → E2E → Run workflow). Artifacts are uploaded on failure
 and success.
 
